@@ -1,18 +1,18 @@
 kickoff_pt,game,spread_pick,total_pick,mkt_spread,sp_open,mkt_total,ou_open,n_books,side_lean,pred_side_resid,side_fair_spread,pred_total_resid,fair_total,total_lean,remaining_move,fair_home_spread,move_lean,ev_side_pct,ev_total_pct,check_news,wx_note,wx_flag,rest_note,rest_flag
-Sat 11/28 03:00 PM,Boise State @ Colorado State,,Under 77.25 · model 75.2,21.5,21.25,77.25,76.25,2,no lean,0.04,21.46,-2.0,75.2,under,0.0,21.5,no lean,-4.3,5.2,,"wind 16 mph (gusts 43), 34F",True,,False
-Sat 11/28 03:15 PM,Kansas @ Oklahoma State,,,-5.75,-6.75,65.5,67.25,2,no lean,0.05,-5.8,-0.3,65.2,no lean,1.7,-7.5,home,-4.3,-3.0,,"wind 6 mph (gusts 15), 55F",False,,False
-Sat 11/28 03:30 PM,San Diego State @ Washington State,,,-3.5,1.0,46.5,46.0,2,no lean,0.02,-3.52,0.3,46.8,no lean,-3.3,-0.2,away,-4.4,-3.2,CHECK NEWS,"wind 7 mph (gusts 16), 37F",False,,False
-Sat 11/28 04:00 PM,Tennessee @ Vanderbilt,,,13.5,7.25,43.25,50.25,2,no lean,-0.12,13.62,0.2,43.4,no lean,5.0,8.5,home,-3.9,-3.8,CHECK NEWS,"wind 6 mph (gusts 16), 51F",False,,False
-Sat 11/28 04:00 PM,Purdue @ Indiana,,,-23.5,-22.5,52.75,52.25,2,no lean,-0.08,-23.42,-0.1,52.7,no lean,-1.5,-22.0,away,-4.2,-4.3,,"wind 6 mph (gusts 14), 42F",False,,False
-Sat 11/28 04:30 PM,Washington @ Oregon,,,-13.5,-14.75,51.25,52.0,2,no lean,-0.04,-13.46,-0.2,51.1,no lean,1.0,-14.5,home,-4.3,-3.6,,"wind 5 mph, 46F",False,,False
-Sat 11/28 04:30 PM,Auburn @ Alabama,,,-14.0,-13.5,51.5,51.25,2,no lean,0.01,-14.01,0.1,51.6,no lean,-0.3,-13.7,no lean,-4.5,-3.9,,"wind 6 mph (gusts 16), 53F",False,,False
-Sat 11/28 04:30 PM,Pittsburgh @ California,,Over 47.5 · model 48.2,9.25,1.0,47.5,47.5,2,no lean,0.05,9.2,0.7,48.2,over,8.1,1.1,home,-4.3,-1.1,CHECK NEWS,"wind 8 mph (gusts 13), 56F",False,,False
-Sat 11/28 06:00 PM,Arizona State @ Arizona,,,-9.5,-6.0,53.25,53.25,2,no lean,-0.12,-9.38,0.0,53.3,no lean,-3.6,-5.9,away,-4.0,-4.5,,"wind 5 mph, 56F",False,,False
+Sat 11/28 03:00 PM,Boise State @ Colorado State,,Under 77.5 · model 75.5,21.5,21.25,77.5,76.25,2,no lean,0.04,21.46,-2.0,75.5,under,0.0,21.5,no lean,-4.3,5.2,,"wind 18 mph (gusts 41), 35F",True,,False
+Sat 11/28 03:15 PM,Kansas @ Oklahoma State,,,-5.75,-6.75,65.5,67.25,2,no lean,0.05,-5.8,-0.3,65.2,no lean,1.7,-7.5,home,-4.3,-3.0,,"wind 6 mph (gusts 17), 54F",False,,False
+Sat 11/28 03:30 PM,San Diego State @ Washington State,,,-3.5,1.0,46.5,46.0,2,no lean,0.02,-3.52,0.3,46.8,no lean,-3.3,-0.2,away,-4.5,-3.2,CHECK NEWS,"wind 7 mph (gusts 14), 37F",False,,False
+Sat 11/28 04:00 PM,Tennessee @ Vanderbilt,,,13.5,7.25,43.25,50.25,2,no lean,-0.12,13.62,0.2,43.4,no lean,5.0,8.5,home,-3.9,-3.8,CHECK NEWS,"wind 7 mph (gusts 16), 52F",False,,False
+Sat 11/28 04:00 PM,Purdue @ Indiana,,,-23.5,-22.5,52.75,52.25,2,no lean,-0.08,-23.42,-0.1,52.7,no lean,-1.5,-22.0,away,-4.2,-4.3,,"wind 6 mph (gusts 12), 41F",False,,False
+Sat 11/28 04:30 PM,Washington @ Oregon,,,-13.5,-14.75,51.25,52.0,2,no lean,-0.04,-13.46,-0.2,51.1,no lean,1.0,-14.5,home,-4.3,-3.6,,"wind 5 mph (gusts 10), 46F",False,,False
+Sat 11/28 04:30 PM,Auburn @ Alabama,,,-14.0,-13.5,52.75,51.25,2,no lean,0.01,-14.01,0.1,52.8,no lean,-0.3,-13.7,no lean,-4.5,-4.3,,"wind 5 mph (gusts 16), 53F",False,,False
+Sat 11/28 04:30 PM,Pittsburgh @ California,,Over 47.5 · model 48.2,9.25,1.0,47.5,47.5,2,no lean,0.05,9.2,0.7,48.2,over,8.1,1.1,home,-4.3,-1.1,CHECK NEWS,"wind 9 mph (gusts 16), 56F",False,,False
+Sat 11/28 06:00 PM,Arizona State @ Arizona,,,-9.5,-6.0,52.25,53.25,2,no lean,-0.12,-9.38,0.1,52.3,no lean,-3.6,-5.9,away,-4.0,-4.2,,"wind 5 mph, 56F",False,,False
 Sat 11/28 06:00 PM,Nevada @ UNLV,,Over 44.5 · model 45.8,-4.25,-4.5,44.5,44.5,2,no lean,-0.13,-4.12,1.3,45.8,over,-0.9,-3.3,away,-3.9,1.5,,dome - no weather effect,False,,False
-Sat 11/28 06:30 PM,Baylor @ Houston,,,-3.25,-5.25,56.5,55.0,2,no lean,0.01,-3.26,-0.4,56.1,no lean,2.2,-5.5,home,-4.5,-2.8,,"wind 8 mph (gusts 21), 66F",False,,False
-Sat 11/28 06:30 PM,Texas State @ Utah State,,Under 53.25 · model 52.5,7.25,7.25,53.25,52.75,2,no lean,0.12,7.13,-0.8,52.5,under,0.1,7.2,no lean,-4.0,-0.7,,"wind 3 mph, 33F",False,,False
-Sat 11/28 07:00 PM,Oregon State @ Fresno State,,,-1.5,-2.25,59.25,56.75,2,no lean,-0.04,-1.46,-0.5,58.8,no lean,0.4,-1.9,no lean,-4.4,-2.3,,"wind 4 mph, 47F",False,,False
-Sat 11/28 08:00 PM,Sacramento State @ Hawai'i,,Over 39.5 · model 40.4,-13.5,-13.5,39.5,41.75,2,no lean,0.0,-13.5,0.9,40.4,over,0.7,-14.2,home,-4.5,-0.4,,"wind 7 mph (gusts 22), 70F",False,rest: Sacramento State 17d @ Hawai'i 7d (Sacramento State off bye),True
-Fri 12/04 05:00 PM,Texas Tech @ Utah,,Under 60.5 · model 57.3,-2.5,-2.5,60.5,57.5,1,no lean,-0.07,-2.43,-3.2,57.3,under,-0.1,-2.4,no lean,-4.2,10.5,,dome - no weather effect,False,,False
-Fri 12/04 05:00 PM,San Diego State @ Boise State,,Under 58.5 · model 57.7,-15.5,-15.5,58.5,57.5,1,no lean,-0.17,-15.33,-0.8,57.7,under,0.3,-15.8,no lean,-3.7,-0.6,,"wind 1 mph, 43F",False,,False
+Sat 11/28 06:30 PM,Baylor @ Houston,,,-3.25,-5.25,56.5,55.0,2,no lean,0.01,-3.26,-0.4,56.1,no lean,2.2,-5.5,home,-4.5,-2.8,,"wind 9 mph (gusts 22), 67F",False,,False
+Sat 11/28 06:30 PM,Texas State @ Utah State,,Under 53.25 · model 52.5,7.25,7.25,53.25,52.75,2,no lean,0.11,7.14,-0.8,52.5,under,0.1,7.2,no lean,-4.0,-0.7,,"wind 3 mph, 33F",False,,False
+Sat 11/28 07:00 PM,Oregon State @ Fresno State,,,-1.5,-2.25,59.25,56.75,2,no lean,-0.03,-1.47,-0.5,58.8,no lean,0.4,-1.9,no lean,-4.4,-2.2,,"wind 4 mph, 47F",False,,False
+Sat 11/28 08:00 PM,Sacramento State @ Hawai'i,,Over 39.5 · model 40.4,-13.5,-13.5,39.5,41.75,2,no lean,0.01,-13.51,0.9,40.4,over,0.7,-14.2,home,-4.5,-0.4,,"wind 7 mph (gusts 22), 70F",False,rest: Sacramento State 17d @ Hawai'i 7d (Sacramento State off bye),True
+Fri 12/04 05:00 PM,Texas Tech @ Utah,,Under 60.5 · model 57.3,-2.5,-2.5,60.5,57.5,1,no lean,-0.07,-2.43,-3.2,57.3,under,-0.1,-2.4,no lean,-4.2,10.6,,dome - no weather effect,False,,False
+Fri 12/04 05:00 PM,San Diego State @ Boise State,,Under 57.5 · model 56.7,-15.5,-15.5,57.5,57.5,1,no lean,-0.17,-15.33,-0.8,56.7,under,0.3,-15.8,no lean,-3.7,-0.8,,"wind 1 mph, 43F",False,,False
 Sat 12/05 09:00 AM,Wake Forest @ Miami,,Under 57.5 · model 54.8,-2.5,-3.0,57.5,56.5,1,no lean,-0.05,-2.45,-2.7,54.8,under,-0.3,-2.2,no lean,-4.3,8.2,,"wind 8 mph, 70F",False,,False
