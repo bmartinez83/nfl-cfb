@@ -1,39 +1,39 @@
 === CFB ===
-logged games: 196 | finished and gradeable: 127 | still pending: 69
+logged games: 206 | finished and gradeable: 196 | still pending: 10
 
 TOTALS (entry = first logged total; lean over/under; borderline signal in testing):
-  all leans: 62-65  = 48.8%  (95% CI 40.3-57.4%, n=127)  ROI at -110: -6.8%
-  picks shown (edge 0.5+ pts): 35-38  = 47.9%  (95% CI 36.9-59.2%, n=73)  ROI at -110: -8.5%
-  largest third by |pred|: 23-20  = 53.5%  (95% CI 38.9-67.5%, n=43)  ROI at -110: +2.1%
+  all leans: 96-100  = 49.0%  (95% CI 42.1-55.9%, n=196)  ROI at -110: -6.5%
+  picks shown (edge 0.5+ pts): 52-57  = 47.7%  (95% CI 38.6-57.0%, n=109)  ROI at -110: -8.9%
+  largest third by |pred|: 31-35  = 47.0%  (95% CI 35.4-58.8%, n=66)  ROI at -110: -10.3%
 
 LINE MOVES (entry spread -> latest spread in your data; direction of the lean):
-  lean matched the move (14 games did not move): 60-53  = 53.1%  (95% CI 43.9-62.0%, n=113)
+  lean matched the move (22 games did not move): 90-84  = 51.7%  (95% CI 44.3-59.0%, n=174)
   (50% = coin flip. 'Latest' is the last line CFBD holds, a proxy for the close.)
 
 SIDES (entry = first logged spread; NO edge found in testing, shown for the record):
-  all side leans: 64-59-4  = 52.0%  (95% CI 43.3-60.7%, n=123)  ROI at -110: -0.7%
+  all side leans: 99-92-5  = 51.8%  (95% CI 44.8-58.8%, n=191)  ROI at -110: -1.0%
   side picks shown (edge 0.5+ pts): no graded games yet
-  largest third by |pred|: 18-23  = 43.9%  (95% CI 29.9-59.0%, n=41)  ROI at -110: -16.2%
+  largest third by |pred|: 30-34  = 46.9%  (95% CI 35.2-58.9%, n=64)  ROI at -110: -10.5%
 
 per-game detail: /home/runner/work/nfl-cfb/nfl-cfb/outputs/cfb_graded.csv
 Treat results as noise until n is in the hundreds.
 
 === NFL ===
-games logged: 43 | finished and gradeable: 27 | pending: 16
+games logged: 57 | finished and gradeable: 43 | pending: 14
 
-SPREAD leans (ATS at first logged line): 14-13-0  win% 51.9 (95% CI 34.0-69.3, breakeven 52.4)  ROI at -110 -1.0%
-TOTAL leans (at first logged line): 14-13-0  win% 51.9 (95% CI 34.0-69.3, breakeven 52.4)  ROI at -110 -1.0%
-CLV spread: avg -0.28 pts vs last logged line | line moved in your favor 6, against 10, unchanged 11
-CLV total: avg -0.37 pts vs last logged line | line moved in your favor 6, against 11, unchanged 10
+SPREAD leans (ATS at first logged line): 23-18-2  win% 56.1 (95% CI 41.0-70.1, breakeven 52.4)  ROI at -110 +7.1%
+TOTAL leans (at first logged line): 22-21-0  win% 51.2 (95% CI 36.8-65.4, breakeven 52.4)  ROI at -110 -2.3%
+CLV spread: avg +0.02 pts vs last logged line | line moved in your favor 15, against 14, unchanged 14
+CLV total: avg -0.53 pts vs last logged line | line moved in your favor 10, against 21, unchanged 12
 
 (The CLV above uses our own LAST logged line as the close - a weak proxy.)
 
 CLV vs NOVIG close (same-source: our entry time -> last Novig snapshot before kickoff)
-  Novig CLV spread: avg +0.20 pts over 13 games | in your favor 8, against 5, unchanged 0
-  Novig CLV total: avg -0.48 pts over 14 games | in your favor 5, against 8, unchanged 1
-  (avg window 129h between entry and close; positive = the market moved toward our lean)
+  Novig CLV spread: avg +0.39 pts over 16 games | in your favor 9, against 7, unchanged 0
+  Novig CLV total: avg -0.41 pts over 15 games | in your favor 6, against 8, unchanged 1
+  (avg window 150h between entry and close; positive = the market moved toward our lean)
 
 BEST-TIMED ENTRY (hindsight; Novig snapshots, thin ladders dropped; points on our lean side)
-  spread: 26 games | our entry vs close: median +0.09, mean +0.13 | best possible entry: median 0.14, mean 0.53 | biggest buy-low/sell-high swing: median 0.55
-  total: 26 games | our entry vs close: median -0.02, mean -0.44 | best possible entry: median 0.35, mean 1.35 | biggest buy-low/sell-high swing: median 0.63
+  spread: 42 games | our entry vs close: median +0.09, mean +0.42 | best possible entry: median 0.46, mean 2.43 | biggest buy-low/sell-high swing: median 1.04
+  total: 42 games | our entry vs close: median -0.05, mean +0.00 | best possible entry: median 0.63, mean 2.42 | biggest buy-low/sell-high swing: median 1.38
   Hindsight only: the best entry is only known afterward, so this is a ceiling on timing, not a strategy.
