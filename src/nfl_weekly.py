@@ -134,6 +134,9 @@ def run_score(args) -> None:
 
     pred["ev_spread_pct"] = _ev(pred["gap_spread"], bundle["margin_sd"])
     pred["ev_total_pct"] = _ev(pred["gap_total"], bundle["total_sd"])
+    # honest version: count only SHRINK of the model's gap (the backtest found ~3% of it is real)
+    pred["ev_spread_adj_pct"] = _ev(pred["gap_spread"] * picks.SHRINK, bundle["margin_sd"])
+    pred["ev_total_adj_pct"] = _ev(pred["gap_total"] * picks.SHRINK, bundle["total_sd"])
     import injuries
     pred = injuries.flag_games(pred, int(pred["season"].iloc[0]))
     import weather
@@ -178,7 +181,7 @@ def run_score(args) -> None:
     view = pred.assign(
         kickoff=pred["gameday"].astype(str) + " " + pred["gametime"].fillna("").astype(str),
         game=pred["away_team"] + " @ " + pred["home_team"])
-    view.loc[view["qb_hold"].astype(bool), ["ev_spread_pct", "ev_total_pct"]] = np.nan   # model EV is meaningless here
+    view.loc[view["qb_hold"].astype(bool), ["ev_spread_pct", "ev_total_pct", "ev_spread_adj_pct", "ev_total_adj_pct"]] = np.nan   # model EV is meaningless here
     NOQB = "NO LEAN - QB CHANGE"
     view["spread_pick"] = [NOQB if r.qb_hold else
                            picks.spread_pick(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread)
@@ -186,7 +189,7 @@ def run_score(args) -> None:
     view["total_pick"] = [NOQB if r.qb_hold else picks.total_pick(r.total_lean, r.total_line, r.model_total)
                           if abs(r.gap_total) >= 0.5 else "" for r in view.itertuples()]
     cols = ["kickoff", "game", "spread_pick", "total_pick", "spread_line", "model_margin", "gap_spread", "spread_lean",
-            "ev_spread_pct", "total_line", "model_total", "gap_total", "total_lean", "ev_total_pct",
+            "ev_spread_pct", "ev_spread_adj_pct", "total_line", "model_total", "gap_total", "total_lean", "ev_total_pct", "ev_total_adj_pct",
             "inj_hold", "inj_note", "qb_hold", "qb_note", "wx_note", "wx_flag", "rest_note"]
     rows_ = []
     for r in view.itertuples():
@@ -198,10 +201,12 @@ def run_score(args) -> None:
         if "to throw" in str(r.sit_note): fl.append("pocket: " + str(r.sit_note).split(" | ", 1)[1])
         rows_.append({"kickoff": r.kickoff, "game": r.game, "line": f"{r.home_team} {-r.spread_line:+g}",
                       "held": "NO LEAN - QB CHANGE" if r.qb_hold else "",
-                      "spread": picks.spread_short(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread) if abs(r.gap_spread) >= 0.5 else "",
-                      "total": picks.total_short(r.total_lean, r.total_line, r.model_total) if abs(r.gap_total) >= 0.5 else "",
+                      "spread": (picks.spread_short(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread) + " " + picks.ev_text(r.ev_spread_adj_pct)).strip() if abs(r.gap_spread) >= 0.5 else "",
+                      "total": (picks.total_short(r.total_lean, r.total_line, r.model_total) + " " + picks.ev_text(r.ev_total_adj_pct)).strip() if abs(r.gap_total) >= 0.5 else "",
                       "flags": fl})
     print("\n" + picks.card(rows_))
+    print("\nEV = dollars on a $25 bet at -110 if you count only 15% of the model's gap (the backtest found ~3% of it is real), so it\n"
+          "sits near the vig. Market EV with real prices: python tools/ev_calc.py (uses the 4C percentages).")
     print("\nsp = bet that team against the point spread (not the moneyline); number in () = model edge in points. "
           "Over/Under (n) = posted total, (n) = model's own total. Full columns: outputs/nfl_weekly_predictions.csv.\n"
           "NO edge was found in testing: these are leans to LOG and grade, not bets.")

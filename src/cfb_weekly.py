@@ -275,6 +275,8 @@ def score_upcoming(train: pd.DataFrame, up: pd.DataFrame) -> pd.DataFrame:
     sd_s = float(train["res_sp"].std())
     up["ev_total_pct"] = _ev_pct(up["pred_total_resid"], sd_t)
     up["ev_side_pct"] = _ev_pct(up["pred_side_resid"], sd_s)
+    up["ev_total_adj_pct"] = _ev_pct(up["pred_total_resid"] * picks.SHRINK, sd_t)   # honest: count only SHRINK of the gap
+    up["ev_side_adj_pct"] = _ev_pct(up["pred_side_resid"] * picks.SHRINK, sd_s)
     up["move_so_far"] = up["sp_open"] - up["mkt_spread"]        # + = already moved toward home
     up["remaining_move"] = up["pred_open_resid"] - up["move_so_far"]
     up["fair_home_spread"] = up["mkt_spread"] - up["remaining_move"]
@@ -376,7 +378,7 @@ def run_score(args) -> int:
     show = res[["kickoff_pt", "game", "mkt_spread", "sp_open", "mkt_total", "ou_open", "n_books",
                 "side_lean", "pred_side_resid", "side_fair_spread",
                 "pred_total_resid", "fair_total", "total_lean", "remaining_move", "fair_home_spread",
-                "move_lean", "ev_side_pct", "ev_total_pct", "check_news", "wx_note", "wx_flag", "rest_note", "rest_flag"]].copy()
+                "move_lean", "ev_side_pct", "ev_total_pct", "ev_side_adj_pct", "ev_total_adj_pct", "check_news", "wx_note", "wx_flag", "rest_note", "rest_flag"]].copy()
     show.insert(2, "spread_pick", [picks.spread_pick(r.homeTeam, r.awayTeam, r.side_lean, r.mkt_spread, r.pred_side_resid)
                                    if pd.notna(r.pred_side_resid) and abs(r.pred_side_resid) >= 0.5 else ""
                                    for r in res.itertuples()])
@@ -409,12 +411,14 @@ def run_score(args) -> int:
             if pd.notna(r.remaining_move) and abs(r.remaining_move) >= MIN_EDGE:
                 fl.append(f"line may move toward {h if r.move_lean == 'home' else a}")
             rows_.append({"kickoff": r.kickoff_pt, "game": f"{a} @ {h}", "line": f"{h} {r.mkt_spread:+g}",
-                          "spread": picks.spread_short(h, a, r.side_lean, r.mkt_spread, r.pred_side_resid)
+                          "spread": (picks.spread_short(h, a, r.side_lean, r.mkt_spread, r.pred_side_resid) + " " + picks.ev_text(r.ev_side_adj_pct)).strip()
                                     if pd.notna(r.pred_side_resid) and abs(r.pred_side_resid) >= MIN_EDGE else "",
-                          "total": picks.total_short(r.total_lean, r.mkt_total, r.fair_total)
+                          "total": (picks.total_short(r.total_lean, r.mkt_total, r.fair_total) + " " + picks.ev_text(r.ev_total_adj_pct)).strip()
                                    if pd.notna(r.pred_total_resid) and abs(r.pred_total_resid) >= MIN_EDGE else "",
                           "flags": fl})
         print(picks.card(rows_))
+        print("\nEV = dollars on a $25 bet at -110 if you count only 15% of the model's gap, so it sits near the vig. "
+              "Market EV with real prices: python tools/ev_calc.py (uses the 4C percentages).")
         print("\nsp = bet that team against the point spread (not the moneyline); number in () = model edge in points. "
               "Over/Under line (model total). Full columns: outputs/cfb_weekly_predictions.csv or run with --wide.")
     print("\nev_side_pct / ev_total_pct = UNCALIBRATED expected value per 100 risked at -110 IF the model's win chance were\n"

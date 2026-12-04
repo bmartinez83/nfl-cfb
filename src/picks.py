@@ -73,3 +73,35 @@ def total_short(lean, line, model_total) -> str:
     if lean not in ("over", "under") or line is None:
         return ""
     return f"{lean.capitalize()} {line:g} ({model_total:.1f})"
+
+
+# ----------------------------------------------------------------- honest model EV (shrunk) + 4C market EV
+SHRINK = 0.15      # share of the model's gap to the market that we count. Backtest: 0.03 +/- 0.11 over 1,266 NFL games
+STAKE = 25.0       # dollars per bet (1 unit)
+
+
+def ev_usd(ev_pct_per_100: float, stake: float = STAKE) -> float:
+    """Convert 'EV per 100 risked' (the *_pct columns) to dollars on `stake`."""
+    return ev_pct_per_100 / 100.0 * stake
+
+
+def ev_text(ev_pct_per_100) -> str:
+    """'EV -$1.1' / 'EV +$0.4' from an EV-per-100 number; '' when missing."""
+    if ev_pct_per_100 is None or ev_pct_per_100 != ev_pct_per_100:
+        return ""
+    v = ev_usd(float(ev_pct_per_100))
+    return f"EV {'-' if v < 0 else '+'}${abs(v):.2f}"
+
+
+def american_to_prob(odds: float) -> float:
+    return 100 / (100 + odds) if odds > 0 else -odds / (-odds + 100)
+
+
+def market_ev(my_pct: float, other_pct: float, price: float, stake: float = STAKE, push: float = 0.0):
+    """EV from a 4C screen. my_pct / other_pct = the best-price percentages 4C shows for the two sides of the SAME line.
+    True probability = my_pct / (my_pct + other_pct). `price` = American odds at the book where you bet.
+    Returns (true_prob, breakeven, ev_dollars)."""
+    p = my_pct / (my_pct + other_pct) * (1 - push)
+    win = stake * 100 / -price if price < 0 else stake * price / 100
+    loss = 1 - p - push
+    return p, american_to_prob(price), p * win - loss * stake
