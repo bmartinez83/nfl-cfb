@@ -1,18 +1,18 @@
-games logged: 57 | finished and gradeable: 43 | pending: 14
+games logged: 72 | finished and gradeable: 57 | pending: 15
 
-SPREAD leans (ATS at first logged line): 23-18-2  win% 56.1 (95% CI 41.0-70.1, breakeven 52.4)  ROI at -110 +7.1%
-TOTAL leans (at first logged line): 22-21-0  win% 51.2 (95% CI 36.8-65.4, breakeven 52.4)  ROI at -110 -2.3%
-CLV spread: avg +0.02 pts vs last logged line | line moved in your favor 15, against 14, unchanged 14
-CLV total: avg -0.53 pts vs last logged line | line moved in your favor 10, against 21, unchanged 12
+SPREAD leans (ATS at first logged line): 30-25-2  win% 54.5 (95% CI 41.5-67.0, breakeven 52.4)  ROI at -110 +4.1%
+TOTAL leans (at first logged line): 31-26-0  win% 54.4 (95% CI 41.6-66.6, breakeven 52.4)  ROI at -110 +3.8%
+CLV spread: avg +0.10 pts vs last logged line | line moved in your favor 23, against 19, unchanged 15
+CLV total: avg -0.47 pts vs last logged line | line moved in your favor 16, against 28, unchanged 13
 
 (The CLV above uses our own LAST logged line as the close - a weak proxy.)
 
 CLV vs NOVIG close (same-source: our entry time -> last Novig snapshot before kickoff)
-  Novig CLV spread: avg +0.39 pts over 16 games | in your favor 9, against 7, unchanged 0
-  Novig CLV total: avg -0.41 pts over 15 games | in your favor 6, against 8, unchanged 1
-  (avg window 150h between entry and close; positive = the market moved toward our lean)
+  Novig CLV spread: avg -0.32 pts over 29 games | in your favor 14, against 15, unchanged 0
+  Novig CLV total: avg -0.14 pts over 21 games | in your favor 10, against 10, unchanged 1
+  (avg window 160h between entry and close; positive = the market moved toward our lean)
 
 BEST-TIMED ENTRY (hindsight; Novig snapshots, thin ladders dropped; points on our lean side)
-  spread: 42 games | our entry vs close: median +0.09, mean +0.42 | best possible entry: median 0.46, mean 2.43 | biggest buy-low/sell-high swing: median 1.04
-  total: 42 games | our entry vs close: median -0.05, mean +0.00 | best possible entry: median 0.63, mean 2.42 | biggest buy-low/sell-high swing: median 1.38
+  spread: 56 games | our entry vs close: median +0.07, mean +0.14 | best possible entry: median 0.79, mean 3.39 | biggest buy-low/sell-high swing: median 2.32
+  total: 56 games | our entry vs close: median -0.05, mean -0.11 | best possible entry: median 1.25, mean 3.21 | biggest buy-low/sell-high swing: median 3.31
   Hindsight only: the best entry is only known afterward, so this is a ceiling on timing, not a strategy.
