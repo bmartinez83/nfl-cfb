@@ -151,6 +151,66 @@ def prior_ratings(data_dir: Path):
     return sp, fp
 
 
+# ------------------------------------------------ Novig fallback lines (bowls/playoff before CFBD posts book lines)
+_ALIAS = {"miami florida": "miami", "miami fl": "miami", "miami ohio": "miami oh", "miami (oh)": "miami oh",
+          "connecticut": "uconn", "san jose state": "san jose state", "hawaii": "hawaii", "ul monroe": "louisiana monroe",
+          "umass": "massachusetts", "appalachian state": "app state", "southern miss": "southern mississippi",
+          "ole miss": "mississippi", "usc": "southern california", "unlv": "nevada las vegas", "utsa": "texas san antonio",
+          "ucf": "central florida", "smu": "southern methodist", "byu": "brigham young", "lsu": "louisiana state",
+          "texas a&m": "texas a m", "pitt": "pittsburgh", "uab": "alabama birmingham", "fiu": "florida international",
+          "fau": "florida atlantic", "utep": "texas el paso", "tcu": "texas christian"}
+
+
+def _nm(s: str) -> str:
+    import re
+    s = re.sub(r"[^a-z0-9 ()]", "", str(s).lower().replace("&", " ").replace("-", " ").replace("\u00e9", "e"))
+    s = re.sub(r"\s+", " ", s).strip()
+    return _ALIAS.get(s, s)
+
+
+def _sim(a: str, b: str) -> float:
+    from difflib import SequenceMatcher
+    a, b = _nm(a), _nm(b)
+    return 1.0 if a == b else SequenceMatcher(None, a, b).ratio()
+
+
+def novig_lines(g: pd.DataFrame, have: set) -> pd.DataFrame:
+    """Lines for games in g (ids not in `have`) from the latest Novig snapshot. Returns rows shaped like the book-median
+    table (id, mkt_spread, mkt_total, sp_open, ou_open, n_books, line_src). Spread is the CFBD HOME spread
+    (negative = home favored); signs are flipped when Novig's home team is CFBD's away team. Rounded to 0.5."""
+    p = Path(__file__).resolve().parent.parent / "outputs" / "novig_cfb_games.csv"
+    cols = ["id", "mkt_spread", "mkt_total", "sp_open", "ou_open", "n_books", "line_src"]
+    if not p.exists():
+        return pd.DataFrame(columns=cols)
+    nv = pd.read_csv(p).sort_values("ts_utc").groupby("event_id").tail(1)
+    nv = nv.dropna(subset=["home_spread", "total_line"])
+    out, miss = [], []
+    for r in g[~g["id"].isin(have)].itertuples():
+        t0 = pd.to_datetime(r.startDate, utc=True)
+        best = None
+        for n in nv.itertuples():
+            if abs((pd.to_datetime(n.starts_ts, unit="ms", utc=True) - t0).total_seconds()) > 40 * 3600:
+                continue
+            same = min(_sim(r.homeTeam, n.home), _sim(r.awayTeam, n.away))
+            flip = min(_sim(r.homeTeam, n.away), _sim(r.awayTeam, n.home))
+            sc, fl = (same, False) if same >= flip else (flip, True)
+            if best is None or sc > best[0]:
+                best = (sc, fl, n)
+        if best is None or best[0] < 0.8:
+            miss.append(f"{r.awayTeam} @ {r.homeTeam}")
+            continue
+        _, fl, n = best
+        sp = float(n.home_spread) * (-1 if fl else 1)
+        sp, tt = round(sp * 2) / 2, round(float(n.total_line) * 2) / 2
+        out.append({"id": r.id, "mkt_spread": sp, "mkt_total": tt, "sp_open": sp, "ou_open": tt,
+                    "n_books": 0, "line_src": "novig"})
+    if miss:
+        print(f"[novig fallback] no Novig match for: {', '.join(miss[:12])}")
+    if out:
+        print(f"[novig fallback] using Novig lines for {len(out)} game(s) CFBD has no book line for")
+    return pd.DataFrame(out, columns=cols)
+
+
 def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) -> pd.DataFrame:
     """One row per FBS-vs-FBS regular-season game that has a market line.
     upcoming=False -> completed games (training / grading);
@@ -176,6 +236,13 @@ def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) ->
         mkt_spread=("line_spread", "median"), mkt_total=("line_overUnder", "median"),
         sp_open=("line_spreadOpen", "median"), ou_open=("line_overUnderOpen", "median"),
         n_books=("line_provider", "nunique")).reset_index()
+    if upcoming:
+        have = set(mk.dropna(subset=["mkt_spread", "mkt_total"])["id"])
+        mk["line_src"] = "books"
+        try:
+            mk = pd.concat([mk[mk["id"].isin(have)], novig_lines(g, have)], ignore_index=True)
+        except Exception as e:  # noqa: BLE001 - fallback is optional
+            print(f"[novig fallback] skipped ({e.__class__.__name__}: {e})")
     n0 = int((g.seasonType == "postseason").sum()) if upcoming else 0
     if upcoming:
         pl = lines[lines["id"].isin(games.loc[games.seasonType == "postseason", "id"])]
@@ -486,6 +553,20 @@ def run_grade(args) -> int:
     log = pd.read_csv(log_path)
     done = build(data_dir, upcoming=False, include_post=True)[["id", "margin", "game_total", "mkt_spread", "mkt_total"]]
     done = done.rename(columns={"id": "game_id", "mkt_spread": "latest_spread", "mkt_total": "latest_total"})
+    # bowls we logged with Novig lines have no CFBD book line to grade against: use the last line we logged
+    try:
+        gm = load(data_dir, "games")
+        fin = gm[gm["completed"].fillna(False).astype(bool) & gm["homePoints"].notna() & gm["id"].isin(log["game_id"])
+                 & ~gm["id"].isin(done["game_id"])]
+        if len(fin):
+            lastl = log.sort_values("run_ts_utc").groupby("game_id").tail(1).set_index("game_id")
+            extra = pd.DataFrame({"game_id": fin["id"].values, "margin": (fin["homePoints"] - fin["awayPoints"]).values,
+                                  "game_total": (fin["homePoints"] + fin["awayPoints"]).values,
+                                  "latest_spread": fin["id"].map(lastl["mkt_spread"]).values,
+                                  "latest_total": fin["id"].map(lastl["mkt_total"]).values})
+            done = pd.concat([done, extra.dropna(subset=["latest_spread", "latest_total"])], ignore_index=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: Novig-line bowl grading skipped ({e.__class__.__name__}: {e})")
     ids = set(log["game_id"].unique())
     n_done = len(ids & set(done["game_id"]))
     print(f"logged games: {len(ids)} | finished and gradeable: {n_done} | still pending: {len(ids) - n_done}")

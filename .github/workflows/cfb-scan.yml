@@ -36,6 +36,8 @@ jobs:
           python src/cfb_pull.py --start 2019
           python src/cfb_pull.py --start 2026 --refresh
           python src/cfb_pull.py --start 2026 --post --refresh
+      - name: Novig college-football snapshot (fallback lines for bowls)
+        run: python src/novig_cfb.py || echo "novig cfb snapshot failed (non-fatal)"
       - run: python -W ignore src/cfb_weekly.py
       - run: |
           git config user.name "tracker-bot"
