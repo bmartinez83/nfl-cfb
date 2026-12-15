@@ -6,6 +6,7 @@ on:
     - cron: "0 20 * * 5"
     - cron: "0 14 * * 6"
     - cron: "30 15 * * 6"
+    - cron: "0 20 * * 1,2,4"
   workflow_dispatch:
 permissions:
   contents: write
@@ -34,6 +35,7 @@ jobs:
         run: |
           python src/cfb_pull.py --start 2019
           python src/cfb_pull.py --start 2026 --refresh
+          python src/cfb_pull.py --start 2026 --post --refresh
       - run: python -W ignore src/cfb_weekly.py
       - run: |
           git config user.name "tracker-bot"

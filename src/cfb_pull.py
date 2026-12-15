@@ -55,6 +55,12 @@ ENDPOINTS = {
     "fpi": ("/ratings/fpi", lambda y: {"year": y}),
     "fbs_teams": ("/teams/fbs", lambda y: {"year": y}),
 }
+# bowls + playoff are seasonType=postseason. Pulled separately (--post) so history files are untouched;
+# file names games_post_YYYY / lines_post_YYYY are picked up by load("games") / load("lines") via the glob.
+POST_ENDPOINTS = {
+    "games_post": ("/games", lambda y: {"year": y, "seasonType": "postseason"}),
+    "lines_post": ("/lines", lambda y: {"year": y, "seasonType": "postseason"}),
+}
 
 
 class QuotaOrAuth(Exception):
@@ -116,6 +122,7 @@ def main() -> int:
     ap.add_argument("--end", type=int, default=2026)
     ap.add_argument("--refresh", action="store_true", help="re-pull files that already exist")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--post", action="store_true", help="pull ONLY postseason (bowl/playoff) games + lines")
     args = ap.parse_args()
 
     key = os.environ.get("CFBD_API_KEY", "").strip()
@@ -129,7 +136,7 @@ def main() -> int:
     calls = 0
     try:
         for year in range(args.start, args.end + 1):
-            for name, (path, params_fn) in ENDPOINTS.items():
+            for name, (path, params_fn) in (POST_ENDPOINTS if args.post else ENDPOINTS).items():
                 dest = OUT / f"{name}_{year}.csv"
                 if dest.exists() and not args.refresh:
                     continue

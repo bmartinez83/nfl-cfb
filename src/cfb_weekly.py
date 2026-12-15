@@ -151,12 +151,15 @@ def prior_ratings(data_dir: Path):
     return sp, fp
 
 
-def build(data_dir: Path, upcoming: bool = False) -> pd.DataFrame:
+def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) -> pd.DataFrame:
     """One row per FBS-vs-FBS regular-season game that has a market line.
     upcoming=False -> completed games (training / grading);
-    upcoming=True  -> games not yet marked completed (callers filter by kickoff)."""
+    upcoming=True  -> games not yet marked completed (callers filter by kickoff).
+    Bowls/playoff (seasonType postseason) are included for upcoming games and when include_post=True (grading);
+    the TRAINING set stays regular-season only."""
     games, lines = load(data_dir, "games"), load(data_dir, "lines")
-    fbs = (games.seasonType == "regular") & (games.homeClassification == "fbs") \
+    st = games.seasonType.isin(["regular", "postseason"]) if (upcoming or include_post) else games.seasonType == "regular"
+    fbs = st & (games.homeClassification == "fbs") \
         & (games.awayClassification == "fbs")
     done = games["completed"].fillna(False).astype(bool) & games["homePoints"].notna()
     g = games[fbs & (~done if upcoming else done)].copy()
@@ -468,7 +471,7 @@ def run_grade(args) -> int:
         print(f"No log yet at {log_path}. Run the scorer first, then grade after games finish.")
         return 0
     log = pd.read_csv(log_path)
-    done = build(data_dir, upcoming=False)[["id", "margin", "game_total", "mkt_spread", "mkt_total"]]
+    done = build(data_dir, upcoming=False, include_post=True)[["id", "margin", "game_total", "mkt_spread", "mkt_total"]]
     done = done.rename(columns={"id": "game_id", "mkt_spread": "latest_spread", "mkt_total": "latest_total"})
     ids = set(log["game_id"].unique())
     n_done = len(ids & set(done["game_id"]))
