@@ -1,26 +1,20 @@
-"""One-off: find how Novig lists college football (league name, event/market shapes). Run via the novig-cfb-probe workflow."""
+"""One-off: inspect Novig NCAAF spread/total market shapes. Run via the novig-cfb-probe workflow."""
 import json, sys, time
 sys.path.insert(0, "src")
 from novig_snapshot import get
 now = int(time.time() * 1000)
-for path in ("/v3/public/catalog/leagues", "/v3/public/catalog/sports"):
-    try:
-        print(path, json.dumps(get(path))[:1500])
-    except Exception as e:
-        print(path, "ERR", e)
-for lg in ("NCAAF", "CFB", "NCAAFB", "COLLEGE_FOOTBALL", "NCAA_FOOTBALL", "CFP"):
-    try:
-        ev = get("/v3/public/catalog/events", f"league={lg}&status=OPEN_PREGAME&startsAfter={now}&startsBefore={now + 20 * 86400000}&limit=100")
-        items = ev.get("items", [])
-        print(f"league={lg}: {len(items)} events")
-        for e in items[:6]:
-            print("  ", e.get("eventId"), "|", e.get("description"), "|", e.get("startsTs"))
-        if items:
-            e = items[0]
-            m = get("/v3/public/catalog/markets", f"event={e['eventId']}&limit=2000").get("items", [])
-            print("  markets:", len(m), "types", sorted({x.get("marketType") for x in m}))
-            for x in m[:3]:
-                print("   ", json.dumps(x)[:700])
-            print("  raw event keys:", json.dumps(e)[:600])
-    except Exception as e:
-        print(f"league={lg}: ERR {e}")
+items = get("/v3/public/catalog/events", f"league=NCAAF&status=OPEN_PREGAME&startsAfter={now}&startsBefore={now + 30 * 86400000}&limit=200").get("items", [])
+print("events", len(items))
+shown = 0
+for e in sorted(items, key=lambda x: x["startsTs"]):
+    m = get("/v3/public/catalog/markets", f"event={e['eventId']}&limit=2000").get("items", [])
+    types = {}
+    for x in m:
+        types[x.get("marketType")] = types.get(x.get("marketType"), 0) + 1
+    print(e["description"], "|", time.strftime("%m-%d %H:%M", time.gmtime(e["startsTs"] / 1000)), "|", types)
+    if shown < 2 and types.get("SPREAD") and types.get("TOTAL"):
+        shown += 1
+        for t in ("MONEY", "SPREAD", "TOTAL"):
+            for x in [y for y in m if y.get("marketType") == t][:2]:
+                print("   ", t, json.dumps({k: x[k] for k in ("description", "strike", "status") if k in x}),
+                      json.dumps([{k: o.get(k) for k in ("name", "side")} | {"bid": (o.get("bid") or {}).get("price")} for o in x["outcomes"]]))
