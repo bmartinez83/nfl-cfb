@@ -121,5 +121,5 @@ def proof_text(w: int, l: int) -> str:
         need = "no edge so far"
     else:
         more = max(0, int((2 * sd / roi) ** 2) - n)
-        need = "t>2 reached" if t >= 2 else f"~{more:,} more bets to prove"
+        need = "t>2 reached" if t >= 2 else (f"~{more:,} more bets to prove" if more <= 20000 else "effectively no edge")
     return f"shrunk {100 * shrunk:.1f}% | t={t:.1f} | {need}"
