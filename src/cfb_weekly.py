@@ -177,6 +177,11 @@ def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) ->
         sp_open=("line_spreadOpen", "median"), ou_open=("line_overUnderOpen", "median"),
         n_books=("line_provider", "nunique")).reset_index()
     n0 = int((g.seasonType == "postseason").sum()) if upcoming else 0
+    if upcoming:
+        pl = lines[lines["id"].isin(games.loc[games.seasonType == "postseason", "id"])]
+        print(f"[bowl funnel] postseason line rows {len(pl)} | games {pl['id'].nunique()} | providers "
+              f"{pl['line_provider'].value_counts().to_dict()} | spread non-null {int(pl['line_spread'].notna().sum())} "
+              f"| total non-null {int(pl['line_overUnder'].notna().sum())} | NON_BOOKS {sorted(NON_BOOKS)}")
     g = g.merge(mk, on="id", how="inner").dropna(subset=["mkt_spread", "mkt_total"])
     if upcoming:
         print(f"[bowl funnel] with a spread+total line: {int((g.seasonType == 'postseason').sum())} of {n0}")
