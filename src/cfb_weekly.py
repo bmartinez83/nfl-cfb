@@ -163,6 +163,11 @@ def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) ->
         & (games.awayClassification == "fbs")
     done = games["completed"].fillna(False).astype(bool) & games["homePoints"].notna()
     g = games[fbs & (~done if upcoming else done)].copy()
+    if upcoming:
+        pg = games[games.seasonType == "postseason"]
+        print(f"[bowl funnel] postseason games {len(pg)} | fbs-vs-fbs {int((fbs & (games.seasonType == 'postseason')).sum())} "
+              f"| not completed {int((~done & (games.seasonType == 'postseason')).sum())} | kept {int((g.seasonType == 'postseason').sum())}"
+              f" | classes {sorted(set(map(str, pg.homeClassification.unique())))[:4]}")
     g["margin"] = g.homePoints - g.awayPoints
     g["game_total"] = g.homePoints + g.awayPoints
 
@@ -171,7 +176,10 @@ def build(data_dir: Path, upcoming: bool = False, include_post: bool = False) ->
         mkt_spread=("line_spread", "median"), mkt_total=("line_overUnder", "median"),
         sp_open=("line_spreadOpen", "median"), ou_open=("line_overUnderOpen", "median"),
         n_books=("line_provider", "nunique")).reset_index()
+    n0 = int((g.seasonType == "postseason").sum()) if upcoming else 0
     g = g.merge(mk, on="id", how="inner").dropna(subset=["mkt_spread", "mkt_total"])
+    if upcoming:
+        print(f"[bowl funnel] with a spread+total line: {int((g.seasonType == 'postseason').sum())} of {n0}")
 
     adv = load(data_dir, "adv_game_stats")
     if not upcoming:
