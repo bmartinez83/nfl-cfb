@@ -240,7 +240,7 @@ def _tally(name: str, win: pd.Series, push: pd.Series) -> None:
     lo, hi = _wilson(w, n)
     roi = (w * (100 / 110) - l) / n * 100
     print(f"{name}: {w}-{l}-{p}  win% {100 * w / n:.1f} (95% CI {100 * lo:.1f}-{100 * hi:.1f}, "
-          f"breakeven 52.4)  ROI at -110 {roi:+.1f}%")
+          f"breakeven 52.4)  ROI at -110 {roi:+.1f}%\n    [{picks.proof_text(w, l)}]")
 
 
 def _novig_clv(fin: pd.DataFrame, out: Path) -> None:

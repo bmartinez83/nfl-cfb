@@ -306,7 +306,7 @@ def fmt_tally(label: str, w: int, n: int, pushes: int = 0, roi: bool = False) ->
     s = f"  {label}: {w}-{n - w}" + (f"-{pushes}" if pushes else "") + \
         f"  = {100 * w / n:.1f}%  (95% CI {100 * lo:.1f}-{100 * hi:.1f}%, n={n})"
     if roi:
-        s += f"  ROI at -110: {100 * (w * 100 / 110 - (n - w)) / n:+.1f}%"
+        s += f"  ROI at -110: {100 * (w * 100 / 110 - (n - w)) / n:+.1f}%  [{picks.proof_text(w, n - w)}]"
     return s
 
 

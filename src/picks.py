@@ -105,3 +105,21 @@ def market_ev(my_pct: float, other_pct: float, price: float, stake: float = STAK
     win = stake * 100 / -price if price < 0 else stake * price / 100
     loss = 1 - p - push
     return p, american_to_prob(price), p * win - loss * stake
+
+
+def proof_text(w: int, l: int) -> str:
+    """'shrunk 53.4% | t=0.7 | ~900 more bets to prove' for a -110 record: adds 10 imaginary wins and 10 losses,
+    then t = ROI / (SD / sqrt(n)). Wants t above 2 before the record means anything."""
+    n = w + l
+    if n == 0:
+        return ""
+    shrunk = (w + 10) / (n + 20)
+    roi = (w * 100 / 110 - l) / n
+    sd = (1 + 100 / 110) * (max(w / n * (1 - w / n), 0.01)) ** 0.5
+    t = roi / (sd / n ** 0.5)
+    if roi <= 0:
+        need = "no edge so far"
+    else:
+        more = max(0, int((2 * sd / roi) ** 2) - n)
+        need = "t>2 reached" if t >= 2 else f"~{more:,} more bets to prove"
+    return f"shrunk {100 * shrunk:.1f}% | t={t:.1f} | {need}"

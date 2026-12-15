@@ -15,7 +15,18 @@ ap.add_argument("--mine", type=float, required=True)
 ap.add_argument("--other", type=float, required=True)
 ap.add_argument("--price", type=float, required=True)
 ap.add_argument("--stake", type=float, default=picks.STAKE)
+ap.add_argument("--bankroll", type=float, default=0.0, help="optional: bankroll in $, prints quarter-Kelly size")
 ap.add_argument("--push", type=float, default=0.0, help="push chance as a fraction, e.g. 0.08 on a whole-number NFL spread")
 a = ap.parse_args()
 p, be, ev = picks.market_ev(a.mine, a.other, a.price, a.stake, a.push)
 print(f"true win chance {p:.1%}  |  break-even at {a.price:+.0f}: {be:.1%}  |  EV on ${a.stake:g}: {'+' if ev >= 0 else '-'}${abs(ev):.2f} ({ev / a.stake:+.1%})")
+
+if a.bankroll:
+    b = (100 / -a.price) if a.price < 0 else a.price / 100
+    q = 1 - p - a.push
+    k = (b * p - q) / b
+    if k <= 0:
+        print("Kelly: no bet (edge is negative at this price).")
+    else:
+        print(f"Kelly: full {k:.1%} of bankroll | quarter-Kelly ${a.bankroll * k / 4:,.2f} ({k / 4:.2%}). "
+              "Same game = one bet; cap each game and each day. Kelly assumes your probability is exactly right.")
