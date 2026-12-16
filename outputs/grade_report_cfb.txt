@@ -1,16 +1,16 @@
-logged games: 207 | finished and gradeable: 207 | still pending: 0
+logged games: 220 | finished and gradeable: 209 | still pending: 11
 
 TOTALS (entry = first logged total; lean over/under; borderline signal in testing):
-  all leans: 100-107  = 48.3%  (95% CI 41.6-55.1%, n=207)  ROI at -110: -7.8%  [shrunk 48.5% | t=-1.2 | no edge so far]
-  picks shown (edge 0.5+ pts): 55-63  = 46.6%  (95% CI 37.9-55.6%, n=118)  ROI at -110: -11.0%  [shrunk 47.1% | t=-1.3 | no edge so far]
-  largest third by |pred|: 32-37  = 46.4%  (95% CI 35.1-58.0%, n=69)  ROI at -110: -11.5%  [shrunk 47.2% | t=-1.0 | no edge so far]
+  all leans: 101-108  = 48.3%  (95% CI 41.6-55.1%, n=209)  ROI at -110: -7.7%  [shrunk 48.5% | t=-1.2 | no edge so far]
+  picks shown (edge 0.5+ pts): 56-64  = 46.7%  (95% CI 38.0-55.6%, n=120)  ROI at -110: -10.9%  [shrunk 47.1% | t=-1.3 | no edge so far]
+  largest third by |pred|: 33-37  = 47.1%  (95% CI 35.9-58.7%, n=70)  ROI at -110: -10.0%  [shrunk 47.8% | t=-0.9 | no edge so far]
 
 LINE MOVES (entry spread -> latest spread in your data; direction of the lean):
-  lean matched the move (22 games did not move): 97-88  = 52.4%  (95% CI 45.3-59.5%, n=185)
+  lean matched the move (24 games did not move): 97-88  = 52.4%  (95% CI 45.3-59.5%, n=185)
   (50% = coin flip. 'Latest' is the last line CFBD holds, a proxy for the close.)
 
 SIDES (entry = first logged spread; NO edge found in testing, shown for the record):
-  all side leans: 106-96-5  = 52.5%  (95% CI 45.6-59.3%, n=202)  ROI at -110: +0.2%  [shrunk 52.3% | t=0.0 | ~1,121,702 more bets to prove]
+  all side leans: 107-97-5  = 52.5%  (95% CI 45.6-59.2%, n=204)  ROI at -110: +0.1%  [shrunk 52.2% | t=0.0 | effectively no edge]
   side picks shown (edge 0.5+ pts): no graded games yet
   largest third by |pred|: 33-35  = 48.5%  (95% CI 37.1-60.2%, n=68)  ROI at -110: -7.4%  [shrunk 48.9% | t=-0.6 | no edge so far]
 
