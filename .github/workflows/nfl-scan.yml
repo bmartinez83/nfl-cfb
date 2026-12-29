@@ -1,10 +1,11 @@
 name: nfl-scan
-# Logs NFL leans + the current line + injury flags. HOURLY 14:00-03:00 UTC (7am-8pm PT), Wed-Mon, so line moves and
-# nflverse injury updates are caught; rows are only logged when a line or injury note changes. Tuesday is the grade day.
+# Logs NFL leans + the current line + injury flags. TWICE A DAY (8am + 5pm PT), Wed-Mon; rows are only logged when a
+# line or injury note changes, and games inside 12h of kickoff get no lean (early-week leans are the record).
+# Tuesday is the grade day.
 on:
   schedule:
-    - cron: "0 14-23 * * 0,1,3,4,5,6"
-    - cron: "0 0-3 * * 0,1,2,4,5,6"
+    - cron: "0 16 * * 0,1,3,4,5,6"
+    - cron: "0 1 * * 0,1,2,4,5,6"
   workflow_dispatch:
 permissions:
   contents: write

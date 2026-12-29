@@ -1,12 +1,8 @@
 name: cfb-scan
-# Logs CFB leans. Wed and Fri evenings (UTC), Sat morning and Sat just before the early games.
+# Logs CFB leans once a day Mon-Fri (noon PT). No Saturday runs, and games inside 12h of kickoff get no lean.
 on:
   schedule:
-    - cron: "0 20 * * 3"
-    - cron: "0 20 * * 5"
-    - cron: "0 14 * * 6"
-    - cron: "30 15 * * 6"
-    - cron: "0 20 * * 1,2,4"
+    - cron: "0 20 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write

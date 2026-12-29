@@ -144,6 +144,13 @@ def run_score(args) -> None:
     import rest
     pred = rest.nfl_flag_games(pred)
     pred = pred.sort_values(["gameday", "gametime", "game_id"])
+    # LOCK WINDOW: inside LOCK_HOURS of kickoff a game is shown but NOT logged and gets no lean. Early-week leans are the
+    # record; a lean that first appears hours before the close is line-chasing, not a read (e.g. a late +9.5 that was
+    # never a lean all week). --lock-hours 0 turns this off.
+    lock_h = float(getattr(args, "lock_hours", 12))
+    ko = pd.to_datetime(pred["gameday"].astype(str) + " " + pred["gametime"].fillna("13:00").astype(str),
+                        errors="coerce").dt.tz_localize(ET, ambiguous="NaT", nonexistent="NaT")
+    pred["late"] = ((ko - pd.Timestamp(now)).dt.total_seconds() / 3600 < lock_h).fillna(False).to_numpy() if lock_h > 0 else False
 
     rows = pd.DataFrame({
         "run_ts_utc": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
@@ -162,6 +169,7 @@ def run_score(args) -> None:
         "sit_adj": pred["sit_adj"].round(2), "sit_note": pred["sit_note"],
     })[LOG_COLS]
 
+    rows = rows[~pred["late"].to_numpy(dtype=bool)]
     log_path = out / "nfl_log.csv"
     old = _load_log(log_path)
     last = old.groupby("game_id").tail(1).set_index("game_id") if len(old) else pd.DataFrame()
@@ -183,10 +191,11 @@ def run_score(args) -> None:
         game=pred["away_team"] + " @ " + pred["home_team"])
     view.loc[view["qb_hold"].astype(bool), ["ev_spread_pct", "ev_total_pct", "ev_spread_adj_pct", "ev_total_adj_pct"]] = np.nan   # model EV is meaningless here
     NOQB = "NO LEAN - QB CHANGE"
-    view["spread_pick"] = [NOQB if r.qb_hold else
+    LATE = "LATE - not logged"
+    view["spread_pick"] = [LATE if r.late else NOQB if r.qb_hold else
                            picks.spread_pick(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread)
                            if abs(r.gap_spread) >= 0.5 else "" for r in view.itertuples()]
-    view["total_pick"] = [NOQB if r.qb_hold else picks.total_pick(r.total_lean, r.total_line, r.model_total)
+    view["total_pick"] = [LATE if r.late else NOQB if r.qb_hold else picks.total_pick(r.total_lean, r.total_line, r.model_total)
                           if abs(r.gap_total) >= 0.5 else "" for r in view.itertuples()]
     cols = ["kickoff", "game", "spread_pick", "total_pick", "spread_line", "model_margin", "gap_spread", "spread_lean",
             "ev_spread_pct", "ev_spread_adj_pct", "total_line", "model_total", "gap_total", "total_lean", "ev_total_pct", "ev_total_adj_pct",
@@ -200,9 +209,9 @@ def run_score(args) -> None:
         if r.rest_note: fl.append(str(r.rest_note).replace("rest: ", ""))
         if "to throw" in str(r.sit_note): fl.append("pocket: " + str(r.sit_note).split(" | ", 1)[1])
         rows_.append({"kickoff": r.kickoff, "game": r.game, "line": f"{r.home_team} {-r.spread_line:+g}",
-                      "held": "NO LEAN - QB CHANGE" if r.qb_hold else "",
-                      "spread": (picks.spread_short(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread) + " " + picks.ev_text(r.ev_spread_adj_pct)).strip() if abs(r.gap_spread) >= 0.5 else "",
-                      "total": (picks.total_short(r.total_lean, r.total_line, r.model_total) + " " + picks.ev_text(r.ev_total_adj_pct)).strip() if abs(r.gap_total) >= 0.5 else "",
+                      "held": LATE if r.late else "NO LEAN - QB CHANGE" if r.qb_hold else "",
+                      "spread": "" if r.late else (picks.spread_short(r.home_team, r.away_team, r.spread_lean, -r.spread_line, r.gap_spread) + " " + picks.ev_text(r.ev_spread_adj_pct)).strip() if abs(r.gap_spread) >= 0.5 else "",
+                      "total": "" if r.late else (picks.total_short(r.total_lean, r.total_line, r.model_total) + " " + picks.ev_text(r.ev_total_adj_pct)).strip() if abs(r.gap_total) >= 0.5 else "",
                       "flags": fl})
     print("\n" + picks.card(rows_))
     print("\nEV = dollars on a $25 bet at -110 if you count only 15% of the model's gap (the backtest found ~3% of it is real), so it\n"
@@ -446,6 +455,8 @@ def main() -> int:
     ap.add_argument("--data", default=str(ROOT / "data" / "raw"))
     ap.add_argument("--out", default=str(ROOT / "outputs"))
     ap.add_argument("--days", type=int, default=8)
+    ap.add_argument("--lock-hours", dest="lock_hours", type=float, default=12.0,
+                    help="no leans are shown/logged for games kicking off within this many hours (0 = off)")
     ap.add_argument("--grade", action="store_true")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--now", default=None, help="ISO time (ET if naive) for testing")

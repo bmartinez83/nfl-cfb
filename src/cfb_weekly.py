@@ -437,7 +437,11 @@ def run_score(args) -> int:
     last_done = pd.to_datetime(train.loc[train["season"] == train["season"].max(), "startDate"], utc=True).max()
     print(f"data as of: most recent completed game kicked off {last_done:%a %b %d %H:%M} UTC | now {now:%a %b %d %H:%M} UTC")
 
-    up = up_all[(up_all["start"] > now) & (up_all["start"] <= now + pd.Timedelta(days=args.days))].copy()
+    lock = pd.Timedelta(hours=max(args.lock_hours, 0))
+    late_n = int(((up_all["start"] > now) & (up_all["start"] <= now + lock)).sum())
+    if late_n:
+        print(f"{late_n} game(s) kick off within {args.lock_hours:g}h: skipped (early-week leans are the record).")
+    up = up_all[(up_all["start"] > now + lock) & (up_all["start"] <= now + pd.Timedelta(days=args.days))].copy()
     if up.empty:
         print(f"No upcoming FBS-vs-FBS games with a market line in the next {args.days} days "
               f"(lines usually post a few days before kickoff).")
@@ -630,6 +634,8 @@ def main() -> int:
     ap.add_argument("--data", default=str(ROOT / "data" / "raw" / "cfb"))
     ap.add_argument("--out", default=str(ROOT / "outputs"))
     ap.add_argument("--days", type=int, default=8, help="score games kicking off within N days")
+    ap.add_argument("--lock-hours", dest="lock_hours", type=float, default=12.0,
+                    help="skip games kicking off within this many hours (late line-chasing is not logged); 0 = off")
     ap.add_argument("--grade", action="store_true", help="grade logged games that have finished")
     ap.add_argument("--now", default=None, help="override current time (ISO, UTC) - for testing")
     ap.add_argument("--wide", action="store_true", help="print every numeric column instead of the plain view")
