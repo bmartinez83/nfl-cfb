@@ -1,18 +1,18 @@
-logged games: 235 | finished and gradeable: 218 | still pending: 17
+logged games: 249 | finished and gradeable: 234 | still pending: 15
 
 TOTALS (entry = first logged total; lean over/under; borderline signal in testing):
-  all leans: 104-114  = 47.7%  (95% CI 41.2-54.3%, n=218)  ROI at -110: -8.9%  [shrunk 47.9% | t=-1.4 | no edge so far]
-  picks shown (edge 0.5+ pts): 58-70  = 45.3%  (95% CI 37.0-53.9%, n=128)  ROI at -110: -13.5%  [shrunk 45.9% | t=-1.6 | no edge so far]
-  largest third by |pred|: 35-38  = 47.9%  (95% CI 36.9-59.2%, n=73)  ROI at -110: -8.5%  [shrunk 48.4% | t=-0.8 | no edge so far]
+  all leans: 111-123  = 47.4%  (95% CI 41.1-53.8%, n=234)  ROI at -110: -9.4%  [shrunk 47.6% | t=-1.5 | no edge so far]
+  picks shown (edge 0.5+ pts): 65-79  = 45.1%  (95% CI 37.2-53.3%, n=144)  ROI at -110: -13.8%  [shrunk 45.7% | t=-1.7 | no edge so far]
+  largest third by |pred|: 37-41  = 47.4%  (95% CI 36.7-58.4%, n=78)  ROI at -110: -9.4%  [shrunk 48.0% | t=-0.9 | no edge so far]
 
 LINE MOVES (entry spread -> latest spread in your data; direction of the lean):
-  lean matched the move (24 games did not move): 104-90  = 53.6%  (95% CI 46.6-60.5%, n=194)
+  lean matched the move (27 games did not move): 110-97  = 53.1%  (95% CI 46.3-59.8%, n=207)
   (50% = coin flip. 'Latest' is the last line CFBD holds, a proxy for the close.)
 
 SIDES (entry = first logged spread; NO edge found in testing, shown for the record):
-  all side leans: 110-103-5  = 51.6%  (95% CI 45.0-58.3%, n=213)  ROI at -110: -1.4%  [shrunk 51.5% | t=-0.2 | no edge so far]
+  all side leans: 117-112-5  = 51.1%  (95% CI 44.7-57.5%, n=229)  ROI at -110: -2.5%  [shrunk 51.0% | t=-0.4 | no edge so far]
   side picks shown (edge 0.5+ pts): no graded games yet
-  largest third by |pred|: 36-35  = 50.7%  (95% CI 39.3-62.0%, n=71)  ROI at -110: -3.2%  [shrunk 50.5% | t=-0.3 | no edge so far]
+  largest third by |pred|: 37-40  = 48.1%  (95% CI 37.3-59.0%, n=77)  ROI at -110: -8.3%  [shrunk 48.5% | t=-0.8 | no edge so far]
 
 per-game detail: /home/runner/work/nfl-cfb/nfl-cfb/outputs/cfb_graded.csv
 Treat results as noise until n is in the hundreds.
